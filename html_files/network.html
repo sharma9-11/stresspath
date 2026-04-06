@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 500px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#2ecc71", "font": {"color": "black"}, "id": "1-O-Feruloyl-beta-D-glucose", "label": "1-O-Feruloyl-beta-D-glucose", "shape": "dot", "title": "Class: Phenolic acids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "1-O-Feruloyllysine", "label": "1-O-Feruloyllysine", "shape": "dot", "title": "Class: Alkaloids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "1-Feruloyl-sn-glycerol", "label": "1-Feruloyl-sn-glycerol", "shape": "dot", "title": "Class: Phenolic acids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "3,3\u0027,4\u0027,5,6,7,8-heptamethoxyflavone", "label": "3,3\u0027,4\u0027,5,6,7,8-heptamethoxyflavone", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "3,5,6,7-Tetramethoxyflavone", "label": "3,5,6,7-Tetramethoxyflavone", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "4\u0027,5,7-Trihydroxy-6-methoxyisoflavone", "label": "4\u0027,5,7-Trihydroxy-6-methoxyisoflavone", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "4-hydroxyphenyl acrylaldehyde", "label": "4-hydroxyphenyl acrylaldehyde", "shape": "dot", "title": "Class: Others"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "5,6,7,8-Tetramethoxyflavone", "label": "5,6,7,8-Tetramethoxyflavone", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "5,7,8,4\u0027-Tetramethoxyflavone", "label": "5,7,8,4\u0027-Tetramethoxyflavone", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "irilinB-7-glucoside-O-malonate", "label": "irilinB-7-glucoside-O-malonate", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Daidzin 6\u0027\u0027-O-malonate", "label": "Daidzin 6\u0027\u0027-O-malonate", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "9?-Hydroxyoxysophocarpine", "label": "9?-Hydroxyoxysophocarpine", "shape": "dot", "title": "Class: Alkaloids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "D-Panthenol", "label": "D-Panthenol", "shape": "dot", "title": "Class: Others"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Melanettin", "label": "Melanettin", "shape": "dot", "title": "Class: Lignans and Coumarins"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "N6-Threonylcarbamoyladenosine", "label": "N6-Threonylcarbamoyladenosine", "shape": "dot", "title": "Class: Nucleotides and derivatives"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Malonyltryptophan", "label": "Malonyltryptophan", "shape": "dot", "title": "Class: Amino acids and derivatives"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Nobiletin (5,6,7,8,3\u0027,4\u0027-Hexamethoxyflavone)*", "label": "Nobiletin (5,6,7,8,3\u0027,4\u0027-Hexamethoxyflavone)*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Soyasaponin ?e*", "label": "Soyasaponin ?e*", "shape": "dot", "title": "Class: Terpenoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Licoricesaponin H2*", "label": "Licoricesaponin H2*", "shape": "dot", "title": "Class: Terpenoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Rehderianin I*", "label": "Rehderianin I*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Maackiain-3-O-glucosyl-6\u0027\u0027-O-malonate", "label": "Maackiain-3-O-glucosyl-6\u0027\u0027-O-malonate", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Galangin 7-glucoside", "label": "Galangin 7-glucoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Quercetin feruloyl xylosyl malonyl glucoside", "label": "Quercetin feruloyl xylosyl malonyl glucoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Quercetin 3,4\u0027-dimethyl ether*", "label": "Quercetin 3,4\u0027-dimethyl ether*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Glycitin", "label": "Glycitin", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Chrysoeriol xylosyl glucoside*", "label": "Chrysoeriol xylosyl glucoside*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Chrysoeriol glucosyl malonyl glucoside", "label": "Chrysoeriol glucosyl malonyl glucoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Sulfurein; Sulfuretin-6-O-glucoside", "label": "Sulfurein; Sulfuretin-6-O-glucoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Formononetin 7-O-(6\u0027\u0027-Acetylglucoside)", "label": "Formononetin 7-O-(6\u0027\u0027-Acetylglucoside)", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Medicarpin 3-O-(6\u0027-malonylgluclside)*", "label": "Medicarpin 3-O-(6\u0027-malonylgluclside)*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Medicarpin 3-O-glucoside-6\u0027-malonate*", "label": "Medicarpin 3-O-glucoside-6\u0027-malonate*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Luteolin-7-O-(6\u0027\u0027\u0027-malonyl)sophoroside-5-O-arabinoside", "label": "Luteolin-7-O-(6\u0027\u0027\u0027-malonyl)sophoroside-5-O-arabinoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Tricin-7-O-(6\u0027\u0027-O-malonyl)glucoside", "label": "Tricin-7-O-(6\u0027\u0027-O-malonyl)glucoside", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Hydroxymethyl coumarin xyloside", "label": "Hydroxymethyl coumarin xyloside", "shape": "dot", "title": "Class: Lignans and Coumarins"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Apigenin glucosyl malonyl glucoside*", "label": "Apigenin glucosyl malonyl glucoside*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#2ecc71", "font": {"color": "black"}, "id": "Genistein glucosyl malonyl glucoside*", "label": "Genistein glucosyl malonyl glucoside*", "shape": "dot", "title": "Class: Flavonoids"}, {"color": "#abebc6", "font": {"color": "black"}, "id": "Kaempferol feruloyl xylosyl malonyl glucoside", "label": "Kaempferol feruloyl xylosyl malonyl glucoside", "shape": "dot", "title": "Class: Flavonoids"}]);
+                  edges = new vis.DataSet([{"from": "1-O-Feruloyl-beta-D-glucose", "to": "1-O-Feruloyllysine"}, {"from": "1-O-Feruloyllysine", "to": "1-Feruloyl-sn-glycerol"}, {"from": "1-Feruloyl-sn-glycerol", "to": "3,3\u0027,4\u0027,5,6,7,8-heptamethoxyflavone"}, {"from": "3,3\u0027,4\u0027,5,6,7,8-heptamethoxyflavone", "to": "3,5,6,7-Tetramethoxyflavone"}, {"from": "3,5,6,7-Tetramethoxyflavone", "to": "4\u0027,5,7-Trihydroxy-6-methoxyisoflavone"}, {"from": "4\u0027,5,7-Trihydroxy-6-methoxyisoflavone", "to": "4-hydroxyphenyl acrylaldehyde"}, {"from": "4-hydroxyphenyl acrylaldehyde", "to": "5,6,7,8-Tetramethoxyflavone"}, {"from": "5,6,7,8-Tetramethoxyflavone", "to": "5,7,8,4\u0027-Tetramethoxyflavone"}, {"from": "5,7,8,4\u0027-Tetramethoxyflavone", "to": "irilinB-7-glucoside-O-malonate"}, {"from": "irilinB-7-glucoside-O-malonate", "to": "Daidzin 6\u0027\u0027-O-malonate"}, {"from": "Daidzin 6\u0027\u0027-O-malonate", "to": "9?-Hydroxyoxysophocarpine"}, {"from": "9?-Hydroxyoxysophocarpine", "to": "D-Panthenol"}, {"from": "D-Panthenol", "to": "Melanettin"}, {"from": "Melanettin", "to": "N6-Threonylcarbamoyladenosine"}, {"from": "N6-Threonylcarbamoyladenosine", "to": "Malonyltryptophan"}, {"from": "Malonyltryptophan", "to": "Nobiletin (5,6,7,8,3\u0027,4\u0027-Hexamethoxyflavone)*"}, {"from": "Nobiletin (5,6,7,8,3\u0027,4\u0027-Hexamethoxyflavone)*", "to": "Soyasaponin ?e*"}, {"from": "Soyasaponin ?e*", "to": "Licoricesaponin H2*"}, {"from": "Licoricesaponin H2*", "to": "Rehderianin I*"}, {"from": "Rehderianin I*", "to": "Maackiain-3-O-glucosyl-6\u0027\u0027-O-malonate"}, {"from": "Maackiain-3-O-glucosyl-6\u0027\u0027-O-malonate", "to": "Galangin 7-glucoside"}, {"from": "Galangin 7-glucoside", "to": "Quercetin feruloyl xylosyl malonyl glucoside"}, {"from": "Quercetin feruloyl xylosyl malonyl glucoside", "to": "Quercetin 3,4\u0027-dimethyl ether*"}, {"from": "Quercetin 3,4\u0027-dimethyl ether*", "to": "Glycitin"}, {"from": "Glycitin", "to": "Chrysoeriol xylosyl glucoside*"}, {"from": "Chrysoeriol xylosyl glucoside*", "to": "Chrysoeriol glucosyl malonyl glucoside"}, {"from": "Chrysoeriol glucosyl malonyl glucoside", "to": "Sulfurein; Sulfuretin-6-O-glucoside"}, {"from": "Sulfurein; Sulfuretin-6-O-glucoside", "to": "Formononetin 7-O-(6\u0027\u0027-Acetylglucoside)"}, {"from": "Formononetin 7-O-(6\u0027\u0027-Acetylglucoside)", "to": "Medicarpin 3-O-(6\u0027-malonylgluclside)*"}, {"from": "Medicarpin 3-O-(6\u0027-malonylgluclside)*", "to": "Medicarpin 3-O-glucoside-6\u0027-malonate*"}, {"from": "Medicarpin 3-O-glucoside-6\u0027-malonate*", "to": "Luteolin-7-O-(6\u0027\u0027\u0027-malonyl)sophoroside-5-O-arabinoside"}, {"from": "Luteolin-7-O-(6\u0027\u0027\u0027-malonyl)sophoroside-5-O-arabinoside", "to": "Tricin-7-O-(6\u0027\u0027-O-malonyl)glucoside"}, {"from": "Tricin-7-O-(6\u0027\u0027-O-malonyl)glucoside", "to": "Hydroxymethyl coumarin xyloside"}, {"from": "Hydroxymethyl coumarin xyloside", "to": "Apigenin glucosyl malonyl glucoside*"}, {"from": "Apigenin glucosyl malonyl glucoside*", "to": "Genistein glucosyl malonyl glucoside*"}, {"from": "Genistein glucosyl malonyl glucoside*", "to": "Kaempferol feruloyl xylosyl malonyl glucoside"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
